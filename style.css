@@ -7,3 +7,33 @@
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;pointer-events:none}
 @media(max-width:760px){.hero-video{object-position:80% center}}
 @media(prefers-reduced-motion:reduce){.hero-video{display:none}}
+
+/* Contact form */
+.contact-layout{display:grid;grid-template-columns:1fr 1.35fr;gap:64px;align-items:start}
+.contact-lead{font-size:14px;line-height:2;margin:20px 0 0;color:#4e4841}
+.contact-phone-box{margin-top:36px;padding-top:28px;border-top:1px solid #c7bfb2}
+.phone-hours{font-size:12px;color:#645c52;margin:4px 0 0}
+.contact-form{background:#fbfaf7;padding:40px;border:1px solid #ddd6ca;position:relative}
+.form-honeypot{position:absolute;left:-9999px;opacity:0;pointer-events:none}
+.form-row{margin-bottom:20px}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-form label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:8px;color:var(--ink)}
+.required{font-size:10px;font-weight:600;letter-spacing:.06em;padding:2px 7px;background:var(--gold);color:#fff;line-height:1.4}
+.contact-form input[type="text"],.contact-form input[type="email"],.contact-form input[type="tel"],.contact-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.6;border-radius:0;transition:border-color .2s,box-shadow .2s}
+.contact-form textarea{resize:vertical;min-height:130px}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(128,109,83,.18)}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#a89f93;font-size:13px}
+.form-submit-row{margin-top:28px}
+.form-submit{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-width:220px;padding:15px 32px;background:#34332f;color:#fff;border:0;font:inherit;font-size:14px;font-weight:600;letter-spacing:.08em;cursor:pointer;transition:background-color .2s,opacity .2s}
+.form-submit:hover:not(:disabled){background:#4c4942}
+.form-submit:disabled{opacity:.6;cursor:not-allowed}
+.form-status{margin:16px 0 0;font-size:13px;line-height:1.7;min-height:1.7em}
+.form-status.is-success{color:#2f5d3a}
+.form-status.is-error{color:#9b3a2e}
+@media(max-width:760px){
+  .contact-layout{grid-template-columns:1fr;gap:36px}
+  .contact-phone-box{margin-top:28px;padding-top:22px}
+  .contact-form{padding:26px 20px}
+  .form-grid-2{grid-template-columns:1fr;gap:0}
+  .form-submit{width:100%}
+}

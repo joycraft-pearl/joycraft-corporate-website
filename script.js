@@ -18,3 +18,46 @@ function syncMotion() {
 }
 syncMotion();
 motion.addEventListener('change', syncMotion);
+
+// Contact form submission via Formspree (AJAX)
+const contactForm = document.querySelector('#contact-form');
+const formStatus = document.querySelector('#form-status');
+if (contactForm && formStatus) {
+  const submitBtn = contactForm.querySelector('.form-submit');
+  const defaultBtnHtml = submitBtn.innerHTML;
+  contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    formStatus.className = 'form-status';
+    if (contactForm.action.includes('YOUR_FORM_ID')) {
+      formStatus.classList.add('is-error');
+      formStatus.textContent = '送信先（Formspree URL）が未設定です。設定後にお試しください。';
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送信中...';
+    formStatus.textContent = '';
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { Accept: 'application/json' }
+      });
+      if (response.ok) {
+        formStatus.classList.add('is-success');
+        formStatus.textContent = 'お問い合わせありがとうございます。内容を確認のうえ、担当者よりご連絡いたします。';
+        contactForm.reset();
+      } else {
+        const data = await response.json().catch(() => null);
+        const msg = data && data.errors ? data.errors.map(e => e.message).join(' ') : '';
+        formStatus.classList.add('is-error');
+        formStatus.textContent = msg || '送信に失敗しました。時間をおいて再度お試しいただくか、お電話にてお問い合わせください。';
+      }
+    } catch {
+      formStatus.classList.add('is-error');
+      formStatus.textContent = '通信エラーが発生しました。ネットワークをご確認のうえ再度お試しください。';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = defaultBtnHtml;
+    }
+  });
+}
