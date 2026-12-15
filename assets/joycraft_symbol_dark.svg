@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="1024" height="1024">
   <defs>
     <linearGradient id="goldArcSD" x1="15%" y1="10%" x2="88%" y2="85%">
-      <stop offset="0%" stop-color="#E7D1AA"/>
-      <stop offset="28%" stop-color="#C3A374"/>
-      <stop offset="56%" stop-color="#F2E2C4"/>
-      <stop offset="82%" stop-color="#C9A97B"/>
-      <stop offset="100%" stop-color="#AE8E61"/>
+      <stop offset="0%" stop-color="#E7DEC9"/>
+      <stop offset="28%" stop-color="#C2B295"/>
+      <stop offset="56%" stop-color="#F0E8D7"/>
+      <stop offset="82%" stop-color="#C2B295"/>
+      <stop offset="100%" stop-color="#9A8A6E"/>
     </linearGradient>
     <radialGradient id="pearlGradSD" cx="35%" cy="30%" r="68%" fx="32%" fy="28%">
       <stop offset="0%" stop-color="#FFFFFF"/>
       <stop offset="24%" stop-color="#FDFBF9"/>
-      <stop offset="58%" stop-color="#EFE8E2"/>
-      <stop offset="84%" stop-color="#D2C6BC"/>
-      <stop offset="100%" stop-color="#E0D6CC"/>
+      <stop offset="58%" stop-color="#EFEAE5"/>
+      <stop offset="84%" stop-color="#D2CAC3"/>
+      <stop offset="100%" stop-color="#E2DCD6"/>
     </radialGradient>
     <filter id="pearlShadowSD" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="1.5" dy="3.5" stdDeviation="4" flood-color="#000000" flood-opacity="0.45"/>
+      <feDropShadow dx="1.5" dy="3.5" stdDeviation="4" flood-color="#061416" flood-opacity="0.50"/>
     </filter>
   </defs>
   <g transform="translate(-68, -106)">
     <path d="M 193,204 A 62,62 0 1,0 249,268 L 216,268 A 31,31 0 1,1 186,235 Z" fill="url(#goldArcSD)"/>
-    <path d="M 183,234 C 150,235 130,264 139,296 C 148,325 184,337 215,321 C 231,313 243,294 248,270 C 238,288 221,300 201,301 C 175,302 156,282 158,257 C 160,245 170,236 183,234 Z" fill="#EAE4DA"/>
-    <polygon points="219,237 253,237 271,143 234,178" fill="#F3F0E9"/>
+    <path d="M 183,234 C 150,235 130,264 139,296 C 148,325 184,337 215,321 C 231,313 243,294 248,270 C 238,288 221,300 201,301 C 175,302 156,282 158,257 C 160,245 170,236 183,234 Z" fill="#E6ECEB"/>
+    <polygon points="219,237 253,237 271,143 234,178" fill="#F2F6F5"/>
     <circle cx="187" cy="264" r="30.5" fill="url(#pearlGradSD)" filter="url(#pearlShadowSD)"/>
-    <ellipse cx="176" cy="252" rx="8.5" ry="5.5" transform="rotate(-32 176 252)" fill="#FFFFFF" opacity="0.90"/>
+    <ellipse cx="176" cy="252" rx="8.5" ry="5.5" transform="rotate(-32 176 252)" fill="#FFFFFF" opacity="0.92"/>
   </g>
 </svg>
