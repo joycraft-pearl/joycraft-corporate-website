@@ -108,7 +108,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 
 /* Contact Section */
 .contact{background:var(--sand)}
-.contact-lead,.phone-hours,.phone-caption{color:var(--muted)}
+.contact-lead,.phone-hours,.phone-caption,.fax-line{color:var(--muted)}
+.fax-line{font-family:Georgia,"Times New Roman",serif;font-size:13px;letter-spacing:.06em;margin:10px 0 0}
 .contact-phone-box{border-top:1px solid var(--line)}
 .phone{color:var(--ink)}
 .contact-form{background:var(--paper);border:1px solid var(--line)}
