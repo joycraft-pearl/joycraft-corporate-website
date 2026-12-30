@@ -6,7 +6,6 @@
 /* Decorative motion, with a still-image fallback. */
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;pointer-events:none}
 @media(max-width:760px){.hero-video{object-position:80% center}}
-@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 
 /* Contact form */
 .contact-layout{display:grid;grid-template-columns:1fr 1.35fr;gap:64px;align-items:start}

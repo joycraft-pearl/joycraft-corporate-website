@@ -9,15 +9,33 @@ toggle.addEventListener('click', () => {
 nav.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { closeMenu(); toggle.focus(); } });
 
-// Avoid playing decorative motion when the visitor requests reduced motion.
+// Ensure hero background video plays reliably on iOS Safari regardless of reduced-motion settings.
 const heroVideo = document.querySelector('.hero-video');
-const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-function syncMotion() {
-  if (motion.matches) { heroVideo.pause(); }
-  else { heroVideo.play().catch(() => {}); }
+if (heroVideo) {
+  heroVideo.muted = true;
+  heroVideo.defaultMuted = true;
+  heroVideo.playsInline = true;
+  const tryPlay = () => {
+    if (heroVideo.paused) {
+      heroVideo.play().catch(() => {});
+    }
+  };
+  tryPlay();
+  heroVideo.addEventListener('loadeddata', tryPlay);
+  heroVideo.addEventListener('canplay', tryPlay);
+  window.addEventListener('pageshow', tryPlay);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) tryPlay();
+  });
+  // Fallback for iOS Low Power Mode: start playback on first user gesture.
+  const unlock = () => {
+    tryPlay();
+    window.removeEventListener('touchstart', unlock);
+    window.removeEventListener('click', unlock);
+  };
+  window.addEventListener('touchstart', unlock, { passive: true });
+  window.addEventListener('click', unlock, { passive: true });
 }
-syncMotion();
-motion.addEventListener('change', syncMotion);
 
 // Contact form submission via Formspree (AJAX)
 const contactForm = document.querySelector('#contact-form');
